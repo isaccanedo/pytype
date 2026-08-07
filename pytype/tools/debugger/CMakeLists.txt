@@ -1,0 +1,29 @@
+add_package()
+
+toplevel_py_binary(
+  NAME
+    debug_pytype
+  SRCS
+    main.py
+  MAIN
+    main.py
+  DEPS
+    .visualizer
+    pytype.api
+    pytype.utils
+    pytype.inspect.inspect
+    pytype.tools.tools
+)
+
+py_library(
+  NAME
+    visualizer
+  SRCS
+    __init__.py
+    visualizer.py
+  DEPS
+    pytype.blocks.blocks
+    pytype.blocks.block_serializer
+    pytype.typegraph.cfg
+    pytype.typegraph.typegraph_serializer
+)
